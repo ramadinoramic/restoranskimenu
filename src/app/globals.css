@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap');
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    @apply font-sans antialiased tracking-tight;
+    background: #FAF8F5;
+    color: #1C1917;
+  }
+  input, textarea, select { font-family: 'DM Sans', sans-serif; }
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #1C1917 !important;
+    box-shadow: 0 0 0 3px rgba(199,149,109,.15);
+  }
+  button { font-family: 'DM Sans', sans-serif; transition: all .2s ease; }
+  button:active { transform: scale(.97); }
+  ::selection { background: #C7956D; color: #fff; }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-thumb { background: #D6CFC4; border-radius: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  html { scroll-behavior: smooth; }
+}
+
+@layer utilities {
+  .card-hover {
+    transition: all .25s ease;
+  }
+  .card-hover:hover {
+    box-shadow: 0 8px 32px rgba(28,25,23,.07);
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .5; } }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; }
+}
